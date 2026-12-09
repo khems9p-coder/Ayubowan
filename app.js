@@ -8,6 +8,8 @@ var store = {
 };
 var TOC = null, SEARCH = null, cur = null, pos = store.get('pos', {}), done = store.get('done', {}), saved = store.get('saved', []);
 var settings = store.get('set', { fs: 16, theme: 'auto' });
+var PLACES = { classic: ['Classic', '#1F3A5F'], kandy: ['Kandy', '#1F4A36'], colombo: ['Colombo', '#14375E'], galle: ['Galle', '#0B5C6B'] };
+if (!PLACES[settings.place]) settings.place = 'classic';
 
 function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 function norm(s) { return s.replace(/[‌‍]/g, '').toLowerCase(); }
@@ -15,8 +17,8 @@ function applySettings() {
   var r = document.documentElement;
   r.style.setProperty('--fs', settings.fs + 'px');
   var dark = settings.theme === 'dark' || (settings.theme === 'auto' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
-  r.setAttribute('data-theme', dark ? 'dark' : 'light');
-  var m = document.querySelector('meta[name=theme-color]'); if (m) m.content = dark ? '#0b1118' : '#1F3A5F';
+  r.setAttribute('data-theme', dark ? 'dark' : 'light'); r.setAttribute('data-place', settings.place);
+  var m = document.querySelector('meta[name=theme-color]'); if (m) m.content = dark ? '#0b1118' : PLACES[settings.place][1];
 }
 applySettings();
 
@@ -60,11 +62,12 @@ function chRow(c, withSubs) {
   }
   return h + '</div>';
 }
+var HERO_ART = '<svg class="hart art-classic" viewBox="110 0 220 120" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><g fill="#fff" opacity=".16"><path d="M196 112V94a38 38 0 0 1 76 0v18z"/><rect x="226" y="50" width="16" height="8" rx="1"/><path d="M229 50l5-30 5 30z"/><rect x="186" y="104" width="96" height="8" rx="2"/><rect x="192" y="97" width="84" height="7" rx="2"/><path d="M290 112l8-42h26l6 42z"/><path d="M0 112q38-34 78-4 20-22 46 4z"/></g><g fill="#F2C14E" opacity=".5"><circle cx="234" cy="16" r="3.5"/></g><g fill="#fff" opacity=".2" transform="translate(140 96)"><ellipse cx="0" cy="-8" rx="6" ry="15"/><ellipse cx="-12" cy="-4" rx="5" ry="13" transform="rotate(-38 -12 4)"/><ellipse cx="12" cy="-4" rx="5" ry="13" transform="rotate(38 12 4)"/><ellipse cx="-20" cy="2" rx="4" ry="10" transform="rotate(-70 -20 8)"/><ellipse cx="20" cy="2" rx="4" ry="10" transform="rotate(70 20 8)"/><rect x="-26" y="14" width="52" height="3" rx="1.5"/></g></svg><svg class="hart art-kandy" viewBox="0 0 220 120" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><g fill="#fff" opacity=".13"><path d="M0 120V84q36-34 78-6 36-34 86-4 30-14 56-2v48z"/></g><g fill="#fff" opacity=".17"><path d="M0 120V100q44-26 90-4 50-22 130 0v24z"/><rect x="118" y="98" width="62" height="14" rx="2"/><rect x="132" y="78" width="34" height="20"/><path d="M126 78l23-26 23 26z"/><rect x="146" y="40" width="6" height="14"/></g><g fill="none" stroke="#fff" stroke-width="1.6" opacity=".2"><path d="M10 108q40-14 80-2M30 114q50-12 100-2"/></g><g fill="#F2C14E" opacity=".55"><circle cx="149" cy="38" r="3.5"/></g></svg><svg class="hart art-colombo" viewBox="0 0 220 120" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><g fill="#F2C14E" opacity=".45"><circle cx="96" cy="40" r="14"/></g><g fill="#fff" opacity=".17"><rect x="110" y="62" width="14" height="50"/><rect x="126" y="44" width="16" height="68"/><rect x="144" y="70" width="14" height="42"/><rect x="184" y="58" width="16" height="54"/><rect x="202" y="76" width="14" height="36"/><path d="M168 112V46h4v66z"/><ellipse cx="170" cy="36" rx="11" ry="16"/><rect x="169" y="8" width="2" height="14"/><rect x="160" y="62" width="20" height="4" rx="2"/></g><g fill="none" stroke="#fff" stroke-width="2" opacity=".25"><path d="M0 114q14-6 28 0t28 0 28 0 28 0 28 0 28 0 28 0 28 0"/></g></svg><svg class="hart art-galle" viewBox="0 0 220 120" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><g fill="#fff" opacity=".17"><path d="M162 112l4-62h8l4 62z"/><rect x="161" y="45" width="18" height="5"/><rect x="166" y="34" width="8" height="11"/><path d="M164 34l6-9 6 9z"/><path d="M60 112V90h8v4h8v-4h8v4h8v-4h8v4h8v-4h8v22z"/><path d="M122 112V96a16 16 0 0 1 32 0v16z" opacity=".8"/></g><g fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".2"><path d="M204 112q-4-30 6-52"/><path d="M210 60q-14-4-22 6M210 60q-6-14-20-14M210 60q8-12 22-8M210 60q14 0 18 12"/></g><g fill="none" stroke="#fff" stroke-width="2" opacity=".25"><path d="M0 116q14-6 28 0t28 0 28 0 28 0 28 0 28 0 28 0 28 0"/></g><g fill="#F2C14E" opacity=".55"><circle cx="170" cy="22" r="3"/></g></svg>';
 function home() {
   chrome({ title: 'Ayubowan', tab: 'home' });
   var last = store.get('last', null), html = '';
   var nd = TOC.chapters.filter(function (c) { return done[c.id]; }).length;
-  html += '<div class="hero compact"><img src="m_cover.png" alt=""><div><div class="si">සිංහල ව්‍යාකරණය</div><h1>Sinhala Grammar for Beginners</h1><p>Compiled by Khem Chetry &middot; ' + nd + '/' + TOC.chapters.length + ' finished</p></div></div>';
+  html += '<div class="hero compact">' + HERO_ART + '<img class="logo" src="icon-192.png" alt=""><div><div class="si">සිංහල ව්‍යාකරණය</div><h1>Sinhala Grammar for Beginners</h1><p>Compiled by Khem Chetry &middot; ' + nd + '/' + TOC.chapters.length + ' finished</p></div></div>';
   html += '<div class="sbox home"><input id="tf" type="search" placeholder="Find a topic: nouns, past tense, dative…" autocomplete="off" autocapitalize="off" spellcheck="false"></div>';
   if (last && byId(last.id) >= 0) {
     var lc = TOC.chapters[byId(last.id)];
@@ -185,12 +188,14 @@ markB.onclick = function () {
 backB.onclick = function () { history.length > 1 ? history.back() : (location.hash = '#/'); };
 $('#aa').onclick = function () {
   var h = '<h3>Reading settings</h3><div class="row"><span class="lbl">Text size</span><div class="seg"><button data-fs="-1">A&minus;</button><button data-fs="1">A+</button></div></div>' +
-    '<div class="row"><span class="lbl">Theme</span><div class="seg">' + ['auto', 'light', 'dark'].map(function (t) { return '<button data-th="' + t + '" class="' + (settings.theme === t ? 'on' : '') + '">' + t[0].toUpperCase() + t.slice(1) + '</button>'; }).join('') + '</div></div>';
+    '<div class="row"><span class="lbl">Theme</span><div class="seg">' + ['auto', 'light', 'dark'].map(function (t) { return '<button data-th="' + t + '" class="' + (settings.theme === t ? 'on' : '') + '">' + t[0].toUpperCase() + t.slice(1) + '</button>'; }).join('') + '</div></div>' +
+    '<div class="row" style="display:block"><span class="lbl">Colours of Sri Lanka</span><div class="places">' + Object.keys(PLACES).map(function (k) { var d = { classic: 'Navy and teal', kandy: 'Hills, tea and the lake', colombo: 'City, sea and sunset', galle: 'Fort, sea and sand' }[k]; return '<button data-pl="' + k + '" class="pl pl-' + k + (settings.place === k ? ' on' : '') + '"><b>' + PLACES[k][0] + '</b><small>' + d + '</small></button>'; }).join('') + '</div></div>';
   sheet(h);
   $('#panel').onclick = function (e) {
     var b = e.target.closest('button'); if (!b) return;
     if (b.dataset.fs) settings.fs = Math.max(13, Math.min(26, settings.fs + (+b.dataset.fs) * 1.5));
     if (b.dataset.th) settings.theme = b.dataset.th;
+    if (b.dataset.pl) settings.place = b.dataset.pl;
     store.set('set', settings); applySettings();
     $('#aa').click();
   };
@@ -257,7 +262,7 @@ function about() {
     '<div class="card"><b>Contact and feedback</b>' + em + web + '<p>Found a mistake or have an idea? Please tell the developer.</p><p>' + fb + '<button class="btn o" id="share">Share this app</button></p></div>' +
     '<div class="card"><b>Legal</b><p><a href="privacy.html">Privacy Policy</a><br><a href="terms.html">Terms of Use and Disclaimer</a></p><p class="mut">The app collects no personal data, shows no ads and works fully offline.</p></div>' +
     '<div class="card"><b>Colour code</b><p>Subject <span style="color:#1F5FA8;font-weight:700">blue</span> · object <span style="color:#C79100;font-weight:700">amber</span> · verb <span style="color:#B3261E;font-weight:700">red</span> · Sinhala script <span style="color:#7B1E3A;font-weight:700">maroon</span> · Hindi <span style="color:#2E6B3E;font-weight:700">green</span>.</p></div>' +
-    '<div class="card"><b>Tips</b><p>Tap <b>Aa</b> to change text size or switch to dark mode. Swipe sideways on wide tables. Verb and case tables are easiest to read with the phone turned sideways. Tap the star to save your place.</p><p>Tap any coloured Sinhala word (subject, object, verb, adverb or adjective) to highlight every word of the same kind on the page, with a short explanation.</p><p><button class="btn o" id="reset">Reset progress</button></p></div>' +
+    '<div class="card"><b>Tips</b><p>Tap <b>Aa</b> to change text size, switch to dark mode or choose a colour theme (Kandy, Colombo or Galle). Swipe sideways on wide tables. Verb and case tables are easiest to read with the phone turned sideways. Tap the star to save your place.</p><p>Tap any coloured Sinhala word (subject, object, verb, adverb or adjective) to see its meaning, its Hindi form, its grammar role and the meaning of its ending.</p><p><button class="btn o" id="reset">Reset progress</button></p></div>' +
     '<div class="card"><b>Acknowledgements</b><p>Facts about Sri Lanka follow the 2024 Census and official sources. Thanks to all teachers and learners of Sinhala who give their feedback.</p></div>' +
     '<p class="mut" style="text-align:center">&copy; 2026 ' + esc(dev) + '. All rights reserved.</p></div>';
   $('#reset').onclick = function () { if (confirm('Clear finished marks and reading positions?')) { done = {}; pos = {}; store.set('done', done); store.set('pos', pos); store.set('last', null); about(); } };
@@ -297,27 +302,69 @@ function gramInit() {
     var w = ev.target.closest('.gw');
     if (!w) return;
     ev.preventDefault();
-    gramShow(w.getAttribute('data-g'), w.textContent.trim());
+    gramShow(w.getAttribute('data-g'), w.textContent.trim(), w);
   };
 }
-function gramShow(k, word) {
+var GLOS = null;
+function loadGloss() { if (GLOS) return Promise.resolve(GLOS); return getJSON('gloss.json').then(function (j) { GLOS = j; GLOS.__s = {}; Object.keys(j).forEach(function (w) { if (w !== '__s') GLOS.__s[stemOf(w)] = w; }); return GLOS; }).catch(function () { GLOS = { __s: {} }; return GLOS; }); }
+var ENDS = [
+  ['නවා', 'Present tense: -නවා (does / is doing).', 'वर्तमान काल: -නවා'],
+  ['ගෙන්', 'Ablative: -ගෙන් = from a person or animate being.', 'अपादान: -ගෙන් = (किसी जीव) से'],
+  ['ගේ', 'Genitive: -ගේ = of / belonging to.', 'सम्बन्ध: -ගේ = का / की'],
+  ['යෙක්', 'Indefinite: -යෙක් = a / one (person).', 'अनिश्चित: एक (व्यक्ति)'],
+  ['ෙක්', 'Indefinite: -ෙක් = a / one (person).', 'अनिश्चित: एक (व्यक्ति)'],
+  ['ක්', 'Indefinite: -ක් = a / one.', 'अनिश्चित: एक'],
+  ['ෙන්', 'Ablative / instrumental: -ෙන් = from, by, with.', 'अपादान / करण: से'],
+  ['වාය', 'Written past tense.', 'लिखित भूतकाल'],
+  ['ේය', 'Written past tense: -ේය (he / she / it).', 'लिखित भूतकाल: -ේය'],
+  ['ාය', 'Written past tense: -ාය (she).', 'लिखित भूतकाल: -ාය'],
+  ['ෙමි', 'Written first person: -ෙමි (I).', 'लिखित उत्तम पुरुष: -ෙමි'],
+  ['ුවා', 'Past tense: -ුවා (did).', 'भूतकाल: -ුවා'],
+  ['ූවා', 'Past tense: -ූවා (did).', 'भूतकाल: -ූවා'],
+  ['ෑවා', 'Past tense: -ෑවා (did).', 'भूतकाल: -ෑවා'],
+  ['ීවා', 'Past tense: -ීවා (did).', 'भूतकाल: -ීවා'],
+  ['යි', 'Predicate ending: -යි = is (with an adjective or noun).', 'विधेय: -යි = है'],
+  ['ලා', 'Plural: -ලා (people).', 'बहुवचन: -ලා'],
+  ['ෝ', 'Plural: -ෝ (people or animals).', 'बहुवचन: -ෝ'],
+  ['ට', 'Dative: -ට = to / for.', 'सम्प्रदान: -ට = को'],
+  ['ව', 'Accusative: -ව = object marker, mostly for people.', 'कर्म: -ව = को'],
+  ['හි', 'Locative: -හි = in / at (written).', 'अधिकरण: -හි = में'],
+  ['ෙහි', 'Locative: -ෙහි = in / at (written).', 'अधिकरण: -ෙහි = में']
+];
+function stemOf(w) { for (var i = 0; i < ENDS.length; i++) { var e = ENDS[i][0]; if (w.length > e.length + 1 && w.slice(-e.length) === e) return w.slice(0, -e.length); } return w.replace(/[ාැෑිීුූෙේොෝ්]$/, ''); }
+function endOf(w) { for (var i = 0; i < ENDS.length; i++) { var e = ENDS[i][0]; if (w.length > e.length && w.slice(-e.length) === e) return ENDS[i]; } return null; }
+function rowEnglish(el) {
+  var tr = el.closest('tr'); if (!tr) return '';
+  var out = [];
+  [].forEach.call(tr.cells, function (c) { var t = c.textContent.replace(/\s+/g, ' ').trim(); if (t && !/[඀-෿ऀ-ॿ]/.test(t) && /[A-Za-z]{3,}/.test(t) && t.length < 140) out.push(t); });
+  return out.join(' · ');
+}
+function gramShow(k, word, el) {
   var doc = $('#doc'); if (!doc) return;
-  var g = GR[k], all = doc.querySelectorAll('.gw'), cnt = 0;
-  for (var i = 0; i < all.length; i++) { var on = all[i].getAttribute('data-g') === k; all[i].classList.toggle('on', on); if (on) cnt++; }
-  doc.classList.add('hl');
+  var g = GR[k], all = doc.querySelectorAll('.gw');
+  for (var i = 0; i < all.length; i++) all[i].classList.toggle('on', all[i] === el);
   var bar = $('#glbar');
   if (!bar) { bar = document.createElement('div'); bar.id = 'glbar'; document.body.appendChild(bar); }
-  var chips = Object.keys(GR).map(function (x) { return '<button class="gc' + (x === k ? ' on' : '') + '" data-k="' + x + '" style="--c:' + GR[x].col + '">' + GR[x].en.split(',')[0].split(' or ')[0] + '</button>'; }).join('');
-  bar.innerHTML = '<div class="gh"><b style="color:' + g.col + '">' + esc(g.en) + '</b> <span class="gs">' + g.si + ' · ' + g.hi + '</span><button class="gx" aria-label="Close">&times;</button></div>' +
-    '<div class="gt">' + (word ? 'You tapped <b class="gsi">' + esc(word) + '</b>. ' : '') + esc(g.tip) + ' <span class="gn">(' + cnt + ' highlighted on this page)</span></div><div class="gcs">' + chips + '</div>';
   bar.hidden = false;
-  bar.onclick = function (ev) {
-    if (ev.target.closest('.gx')) { clearGl(); return; }
-    var c = ev.target.closest('.gc'); if (c) gramShow(c.getAttribute('data-k'), '');
-  };
+  bar.onclick = function (ev) { if (ev.target.closest('.gx')) clearGl(); };
+  var clean = word.replace(/[\s.,;:!?()“”"'‘’–—-]+$/g, '').replace(/^[\s(“"'‘-]+/, '');
+  function draw() {
+    var d = GLOS[clean], base = null, e = endOf(clean);
+    if (!d) { var s = GLOS.__s[stemOf(clean)]; if (s && s !== clean) { base = s; d = GLOS[s]; } }
+    var h = '<div class="gh"><b class="gsi big">' + esc(clean) + '</b>' + (d && d[0] ? '<span class="gr">' + esc(d[0]) + '</span>' : '') + '<button class="gx" aria-label="Close">&times;</button></div>';
+    h += '<div class="gl"><span class="gk" style="--c:' + g.col + '">' + esc(g.en.split(',')[0].split(' or ')[0]) + '</span> <span class="gs">' + g.si + ' · ' + g.hi + '</span></div>';
+    if (d && (d[2] || d[1])) {
+      h += '<div class="gm">' + (base ? '<small>Related word: <span class="gsi">' + esc(base) + '</span></small><br>' : '') + (d[2] ? '<b>Meaning:</b> ' + esc(d[2]) : '') + (d[1] ? (d[2] ? '<br>' : '') + '<b>Hindi:</b> <span class="ghi">' + esc(d[1]) + '</span>' : '') + '</div>';
+    } else h += '<div class="gm"><small>This exact word is not in the book’s word lists. Its role and form are shown below.</small></div>';
+    if (e) h += '<div class="gf"><b>Form:</b> ' + esc(e[1]) + '<br><span class="ghi">' + esc(e[2]) + '</span></div>';
+    h += '<div class="gf"><b>Role here:</b> ' + esc(g.tip) + '</div>';
+    var re_ = rowEnglish(el); if (re_) h += '<div class="gf"><b>In this example:</b> ' + esc(re_) + '</div>';
+    bar.innerHTML = h;
+  }
+  if (GLOS) draw(); else loadGloss().then(draw);
 }
 function clearGl() {
-  var doc = $('#doc'); if (doc) { doc.classList.remove('hl'); var o = doc.querySelectorAll('.gw.on'); for (var i = 0; i < o.length; i++) o[i].classList.remove('on'); }
+  var doc = $('#doc'); if (doc) { var o = doc.querySelectorAll('.gw.on'); for (var i = 0; i < o.length; i++) o[i].classList.remove('on'); }
   var bar = $('#glbar'); if (bar) bar.hidden = true;
 }
 

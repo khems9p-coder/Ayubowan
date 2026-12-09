@@ -18,7 +18,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 :root[data-theme=dark] #tabs a.on{color:#5fd0c4}
 #view{max-width:760px;margin:0 auto;padding:12px 14px 28px;outline:0}
 /* home */
-.hero{background:linear-gradient(160deg,#1F3A5F,#0F6E6E);color:#fff;border-radius:18px;padding:20px 18px 16px;text-align:center;margin-bottom:14px}
+.hero{background:linear-gradient(160deg,var(--navy),var(--teal));color:#fff;border-radius:18px;padding:20px 18px 16px;text-align:center;margin-bottom:14px}
 .hero img{width:100%;max-width:420px;border-radius:12px;background:#fff;margin-bottom:10px}
 .hero h1{margin:.1em 0 0;font-size:1.35rem;line-height:1.25}
 .hero .si{font-family:var(--sin);font-size:1.5rem;margin:.1em 0}
@@ -123,8 +123,7 @@ mark{background:#ffe27a;color:#000;border-radius:3px;padding:0 1px}
 
 /* grammar highlighter */
 .gw{cursor:pointer;border-bottom:1px dotted currentColor;-webkit-tap-highlight-color:transparent}
-#doc.hl .gw{opacity:.3;transition:opacity .15s}
-#doc.hl .gw.on{opacity:1;background:rgba(255,213,79,.5);box-shadow:0 0 0 2px rgba(255,213,79,.5);border-radius:4px;border-bottom-color:transparent}
+#doc .gw.on{background:rgba(255,213,79,.5);box-shadow:0 0 0 2px rgba(255,213,79,.5);border-radius:4px;border-bottom-color:transparent}
 #glbar{position:fixed;left:8px;right:8px;bottom:calc(var(--tab) + var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px)) + 8px);z-index:30;max-width:744px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.22);padding:10px 12px}
 #glbar[hidden]{display:none}
 #glbar .gh{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
@@ -137,4 +136,38 @@ mark{background:#ffe27a;color:#000;border-radius:3px;padding:0 1px}
 #glbar .gc{border:1.5px solid var(--c);color:var(--c);background:none;border-radius:999px;padding:3px 10px;font-size:.78rem;font-weight:600}
 #glbar .gc.on{background:var(--c);color:#fff}
 
-#doc a.ak{color:#0F6E6E;font-weight:700;text-decoration:underline;text-underline-offset:3px;padding:6px 3px}
+#doc a.ak{color:var(--teal);font-weight:700;text-decoration:underline;text-underline-offset:3px;padding:6px 3px}
+
+#glbar{max-height:55vh;overflow:auto}
+#glbar .big{font-size:1.4rem;color:var(--maroon)}
+#glbar .gr{color:var(--mute);font-style:italic;font-size:.9rem}
+#glbar .gk{display:inline-block;background:var(--c);color:#fff;border-radius:999px;padding:2px 10px;font-size:.75rem;font-weight:700}
+#glbar .gl{margin:4px 0 6px}
+#glbar .gm,#glbar .gf{font-size:.88rem;line-height:1.45;margin:4px 0}
+#glbar .ghi{color:var(--teal)}
+
+.hero{position:relative;overflow:hidden}
+.hero .hart{position:absolute;right:0;bottom:0;height:92%;width:52%;opacity:1;pointer-events:none}
+.hero.compact>div{position:relative;z-index:1}
+.hero.compact img.logo{position:relative;z-index:1;width:76px;height:76px;border-radius:18px;background:none;box-shadow:0 3px 10px rgba(0,0,0,.35)}
+
+/* Colours of Sri Lanka */
+:root[data-place=kandy]{--navy:#1F4A36;--teal:#3F8F52;--gold:#C79100;--maroon:#7B1E3A}
+:root[data-place=kandy][data-theme=light]{--bg:#F2F7F0;--line:#D3E0D0}
+:root[data-place=colombo]{--navy:#14375E;--teal:#1E7FA8;--gold:#E8820C;--maroon:#B23A2E}
+:root[data-place=colombo][data-theme=light]{--bg:#F3F6FB;--line:#D5DDEA}
+:root[data-place=galle]{--navy:#0B5C6B;--teal:#1BA3A8;--gold:#C99A3A;--maroon:#8A3B2B}
+:root[data-place=galle][data-theme=light]{--bg:#FBF7EE;--line:#E6DDC8}
+:root[data-place=kandy][data-theme=dark] #tabs a.on,:root[data-place=colombo][data-theme=dark] #tabs a.on,:root[data-place=galle][data-theme=dark] #tabs a.on{color:#8fe0d6}
+.hero .hart{display:none}
+:root .hero .art-classic,:root[data-place=classic] .hero .art-classic{display:block}
+:root[data-place=kandy] .hero .art-classic,:root[data-place=colombo] .hero .art-classic,:root[data-place=galle] .hero .art-classic{display:none}
+:root[data-place=kandy] .hero .art-kandy,:root[data-place=colombo] .hero .art-colombo,:root[data-place=galle] .hero .art-galle{display:block}
+.places{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.places .pl{text-align:left;border:2px solid var(--line);border-radius:12px;padding:10px 12px;color:#fff;display:flex;flex-direction:column;gap:2px}
+.places .pl small{opacity:.9;font-size:.72rem;line-height:1.25}
+.places .pl-classic{background:linear-gradient(150deg,#1F3A5F,#0F6E6E)}
+.places .pl-kandy{background:linear-gradient(150deg,#1F4A36,#3F8F52)}
+.places .pl-colombo{background:linear-gradient(150deg,#14375E,#1E7FA8 70%,#E8820C)}
+.places .pl-galle{background:linear-gradient(150deg,#0B5C6B,#1BA3A8 70%,#E3C27A)}
+.places .pl.on{border-color:#F2C14E;box-shadow:0 0 0 2px #F2C14E}
