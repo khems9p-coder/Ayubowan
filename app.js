@@ -252,12 +252,12 @@ function savedView() {
 }
 function about() {
   chrome({ title: 'About', tab: 'about' });
-  var A = window.APP || {}, dev = A.developer || 'Khem Chetry';
+  var A = window.APP || {}, dev = A.developer || 'KBX Studios', comp = A.compiler || 'Khem Chetry';
   var em = '';
   var web = A.website ? '<p><b>Website:</b> <a href="' + esc(A.website) + '">' + esc(A.website) + '</a></p>' : '';
   var fb = A.email ? '<a class="btn" href="mailto:' + esc(A.email) + '?subject=' + encodeURIComponent('Ayubowan: correction or suggestion') + '">Send feedback</a> ' : '';
   view.innerHTML = '<div class="about">' +
-    '<div class="card"><h2 style="margin-top:0">Ayubowan</h2><p style="font-family:var(--sin);font-size:1.2rem;color:var(--maroon)">සිංහල ව්‍යාකරණය</p><p>A beginner’s guide to Sinhala grammar, especially for Hindi and English speakers. Thirty-two lessons, six revision tests and fifteen appendices, all available offline.</p><p><b>Book compiled by</b> ' + esc(dev) + '<br><b>App developed by</b> ' + esc(dev) + '</p><p class="mut">Version ' + esc(A.version || '1.0.0') + ' &middot; Updated ' + esc(A.updated || '') + '</p></div>' +
+    '<div class="card"><h2 style="margin-top:0">Ayubowan</h2><p style="font-family:var(--sin);font-size:1.2rem;color:var(--maroon)">සිංහල ව්‍යාකරණය</p><p>A beginner’s guide to Sinhala grammar, especially for Hindi and English speakers. Thirty-two lessons, six revision tests and fifteen appendices, all available offline.</p><p><b>Book compiled by</b> ' + esc(comp) + '<br><b>App developed by</b> ' + esc(dev) + '</p><p class="mut">Version ' + esc(A.version || '1.0.0') + ' &middot; Updated ' + esc(A.updated || '') + '</p></div>' +
     '<div class="card"><b>Please double-check</b><p>This book was prepared with the help of an AI tool together with the compiler’s own knowledge. There may be mistakes in spelling, grammar rules or examples. Teachers and native speakers of Sinhala are requested to check the contents before relying on them. Corrections and suggestions are always welcome.</p></div>' +
     '<div class="card"><b>Contact and feedback</b>' + em + web + '<p>Found a mistake or have an idea? Please tell the developer.</p><p>' + fb + '<button class="btn o" id="share">Share this app</button></p></div>' +
     '<div class="card"><b>Legal</b><p><a href="privacy.html">Privacy Policy</a><br><a href="terms.html">Terms of Use and Disclaimer</a></p><p class="mut">The app collects no personal data, shows no ads and works fully offline.</p></div>' +
